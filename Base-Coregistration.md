@@ -10,6 +10,7 @@ Run the simulation of the da Vinci. We need the D-H parameters provided by the r
 $ roslaunch autocamera test_simulation.launch
 
 We also need to run the [sawIntuitiveResearchKitQtConsoleJSON](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/Examples#4-sawintuitiveresearchkitqtconsolejson). It provides us with topics that we can read joint angles from.
+
 $ rosrun dvrk_robot dvrk_console_json -j console-full-wsu.json
 
 **The coregistrator class**
