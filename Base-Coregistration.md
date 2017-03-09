@@ -10,6 +10,7 @@ Run the simulation of the da Vinci. We need the D-H parameters provided by the r
 $ roslaunch autocamera test_simulation.launch
 
 We also need to run the [sawIntuitiveResearchKitQtConsoleJSON](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/Examples#4-sawintuitiveresearchkitqtconsolejson). It provides us with topics that we can read joint angles from.
+$ rosrun dvrk_robot dvrk_console_json -j console-full-wsu.json
 
 **The coregistrator class**
 In the scripts folder we have provided the **base_coregistration.py** file. It contains the **coregistrator** class.
@@ -20,4 +21,25 @@ The key elements in the coregistrator class are:
  - save_to_db: This function saves all the data we have recorded to a file
  - read_from_db: This function reads the data we have written to a file back into the program. We can use this function to skip the collection part.
 
+**The registration**
+**Collecting joint angles**
+- In the main function, the following lines of code instantiate the coregistrator class and start the collection phase:
+    c = coregistrator()
+    c.collect()
+- After running the simulation and the sawIntuitiveResearchKitQtConsoleJSON we can run the coregistrator
+- In the collection phase use the clutches on two of the arms to move the arms freely. Arms may also be moved freely if the PID is disabled for that arm in the PID tab of the QtConsole application.
+- Touch the tips of the two arms we are trying to co-register. Press 'y' in the command line to record that specific set of joint angles. Do this multiple times (about 10 is sufficient). Press 'q' when done.
+- The collection phase is now over. If desired we could have included code in the main function to save the joint angles into a file at this point:
+c.save_to_db("my_registration_joint_angles")
 
+We can also skip the collection phase if we want to read from a previously recorded file:
+c.read_from_db("joint_angles.db_10_19_16")
+
+** The Optimization Phase**
+After having collected the data either with the collect() function or from a saved file we can include the code to run optimization:
+ - Set the optimization mode: We have two modes for the optimization. Between PSM1 and PSM2, and PSM1 and ECM. They are included in the coregistrator.REGISTRATION_MODE.
+    - coregistrator.REGISTRATION_MODE.PSM1_ECM
+    - coregistrator.REGISTRATION_MODE.PSM1_PSM2
+
+c.mode = c.REGISTRATION_MODE.PSM1_ECM
+c.optimize_bases()
