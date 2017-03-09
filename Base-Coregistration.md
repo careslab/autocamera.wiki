@@ -7,6 +7,7 @@ In the da Vinci platform the relative transformation between the bases of the ar
 **Requirements**
 
 Run the simulation of the da Vinci. We need the D-H parameters provided by the running nodes. 
+
 $ roslaunch autocamera test_simulation.launch
 
 We also need to run the [sawIntuitiveResearchKitQtConsoleJSON](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/Examples#4-sawintuitiveresearchkitqtconsolejson). It provides us with topics that we can read joint angles from.
