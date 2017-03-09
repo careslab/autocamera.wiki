@@ -21,9 +21,9 @@ The key elements in the coregistrator class are:
  - save_to_db: This function saves all the data we have recorded to a file
  - read_from_db: This function reads the data we have written to a file back into the program. We can use this function to skip the collection part.
 
-**The registration**
+**The Registration**
 
-**Collecting joint angles**
+**Collecting Joint Angles**
 - In the main function, the following lines of code instantiate the coregistrator class and start the collection phase:
     c = coregistrator()
     c.collect()
@@ -76,3 +76,7 @@ If we assign this transformation to the simulation it would match the hardware c
 
 Here is how closely our simulation matches our hardware as the result of this co-registration:
 ![](https://github.com/careslab/autocamera/blob/master/images/coregistration_results.jpg)
+
+**Copyright**
+
+Please acknowledge the CARES lab if you use this code.
