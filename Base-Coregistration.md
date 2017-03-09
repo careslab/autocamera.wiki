@@ -81,4 +81,8 @@ Here is how closely our simulation matches our hardware as the result of this co
 
 **Copyright**
 
-Please acknowledge the CARES lab if you use this code.
+Please acknowledge the [CARES lab](http://ece.eng.wayne.edu/~apandya/caresweb/) if you use this code or the autocamera code.
+
+**REFERENCES**
+
+ESLAMIAN, Shahab, et al. "Towards the Implementation of an Autonomous Camera Algorithm on the da Vinci Platform." Medicine Meets Virtual Reality 22: [NextMed/MMVR22 220 (2016): 118](https://books.google.com/books?hl=en&lr=&id=sLgtDAAAQBAJ&oi=fnd&pg=PA118&dq=eslamian+pandya&ots=Ej9R0hxPi4&sig=0XNc6oHI5eySjreSZpi3bg4CeaM)
