@@ -36,10 +36,37 @@ We can also skip the collection phase if we want to read from a previously recor
 c.read_from_db("joint_angles.db_10_19_16")
 
 **The Optimization Phase**
+
 After having collected the data either with the collect() function or from a saved file we can include the code to run optimization:
  - Set the optimization mode: We have two modes for the optimization. Between PSM1 and PSM2, and PSM1 and ECM. They are included in the coregistrator.REGISTRATION_MODE.
     - coregistrator.REGISTRATION_MODE.PSM1_ECM
     - coregistrator.REGISTRATION_MODE.PSM1_PSM2
 
+
 c.mode = c.REGISTRATION_MODE.PSM1_ECM
+
 c.optimize_bases()
+
+**The Output**
+After running the optimization we get the result:
+Optimization terminated successfully.
+         Current function value: 0.001339
+         Iterations: 5450
+         Function evaluations: 8496
+  status: 0
+    nfev: 8496
+ success: True
+     fun: 0.0013389134282196864
+       x: array([ 0.08720668,  0.11661279, -0.01947098,  0.232782  ,  0.30812437,
+        1.91010219])
+ message: 'Optimization terminated successfully.'
+     nit: 5450
+[ 0.08720668  0.11661279 -0.01947098  0.232782    0.30812437  1.91010219]
+
+The value in front of the 'fun:' word is the error of the optimization in meters. In this instance the error is about 1 mm.
+
+We also get a transform from the base of the arm to the world:
+psm2 relative to world: 
+xyz="-0.255992210487 0.0215709463663 0.48052901577" rpy="0.232781998585 0.308124370837 1.13010219107" 
+
+If we assign this transformation to the simulation it would match the hardware closely. We (CARESLAB) set that transformation inside the [file](https://github.com/careslab/autocamera/blob/master/model/psm_two.urdf.xacro) file for each arm.
