@@ -49,6 +49,7 @@ c.mode = c.REGISTRATION_MODE.PSM1_ECM
 c.optimize_bases()
 
 **The Output**
+
 After running the optimization we get the result:
 Optimization terminated successfully.
          Current function value: 0.001339
