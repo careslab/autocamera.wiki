@@ -22,6 +22,7 @@ The key elements in the coregistrator class are:
  - read_from_db: This function reads the data we have written to a file back into the program. We can use this function to skip the collection part.
 
 **The registration**
+
 **Collecting joint angles**
 - In the main function, the following lines of code instantiate the coregistrator class and start the collection phase:
     c = coregistrator()
