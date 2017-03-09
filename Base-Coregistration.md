@@ -66,8 +66,11 @@ Optimization terminated successfully.
 The value in front of the 'fun:' word is the error of the optimization in meters. In this instance the error is about 1 mm.
 
 We also get a transform from the base of the arm to the world:
+
 psm2 relative to world: 
 xyz="-0.255992210487 0.0215709463663 0.48052901577" rpy="0.232781998585 0.308124370837 1.13010219107" 
 
-If we assign this transformation to the simulation it would match the hardware closely. We (CARESLAB) set that transformation inside the [file](https://github.com/careslab/autocamera/blob/master/model/psm_two.urdf.xacro) for each arm. Here is how closely our simulation matches our hardware as the result of this co-registration:
+If we assign this transformation to the simulation it would match the hardware closely. We (CARESLAB) set that transformation inside the [file](https://github.com/careslab/autocamera/blob/master/model/psm_two.urdf.xacro) for each arm. 
+
+Here is how closely our simulation matches our hardware as the result of this co-registration:
 ![](https://github.com/careslab/autocamera/blob/master/images/coregistration_results.jpg)
