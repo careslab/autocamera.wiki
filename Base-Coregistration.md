@@ -39,7 +39,7 @@ c.read_from_db("joint_angles.db_10_19_16")
 **The Optimization Phase**
 
 After having collected the data either with the collect() function or from a saved file we can include the code to run optimization:
- - Set the optimization mode: We have two modes for the optimization. Between PSM1 and PSM2, and PSM1 and ECM. They are included in the coregistrator.REGISTRATION_MODE.
+ - Set the optimization mode: We have two modes for the optimization. Between PSM1 and PSM2, or PSM1 and ECM. They are included in the coregistrator.REGISTRATION_MODE.
     - coregistrator.REGISTRATION_MODE.PSM1_ECM
     - coregistrator.REGISTRATION_MODE.PSM1_PSM2
 
